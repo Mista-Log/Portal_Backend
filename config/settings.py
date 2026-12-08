@@ -182,12 +182,12 @@ CSRF_TRUSTED_ORIGINS = [
     "https://portal-backend-pqub.onrender.com",
 ]
 
-CORS_ALLOW_ALL_ORIGINS = True
-
-
 CORS_ALLOWED_ORIGINS = [
-    "https://portal-backend-pqub.onrender.com",
+    "http://localhost:5173",
+    "https://portal-frontend-nine-kappa.vercel.app",
 ]
+
+
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
