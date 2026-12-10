@@ -3,6 +3,7 @@ from django.urls import path # pyright: ignore[reportMissingModuleSource]
 from rest_framework_simplejwt.views import TokenRefreshView # pyright: ignore[reportMissingImports]
 
 from .views import (
+    CreateICTAdminView,
     RegisterView,
     LoginView,
     LogoutView,
@@ -19,6 +20,12 @@ urlpatterns = [
         "register/",
         RegisterView.as_view(),
         name="register",
+    ),
+
+    path(
+        "create-ict-admin/",
+        CreateICTAdminView.as_view(),
+        name="create-ict-admin"
     ),
 
     path(

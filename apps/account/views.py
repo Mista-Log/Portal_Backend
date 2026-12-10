@@ -26,6 +26,59 @@ from .serializers import (
 )
 
 
+
+
+from .serializers import CreateICTAdminSerializer
+
+
+class CreateICTAdminView(APIView):
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    @extend_schema(
+        request=CreateICTAdminSerializer,
+        responses={
+            201: OpenApiResponse(
+                description="ICT Admin account created successfully."
+            ),
+            400: OpenApiResponse(
+                description="Validation errors."
+            ),
+        },
+        summary="Create ICT Admin",
+        tags=["Authentication"],
+    )
+    def post(self, request):
+
+        serializer = CreateICTAdminSerializer(
+            data=request.data
+        )
+
+        if serializer.is_valid():
+            user = serializer.save()
+
+            return Response({
+                "success": True,
+                "message": "ICT Admin account created successfully.",
+                "data": {
+                    "id": user.id,
+                    "first_name": user.first_name,
+                    "last_name": user.last_name,
+                    "email": user.email,
+                    "department": user.department,
+                    "role": user.role,
+                }
+            }, status=status.HTTP_201_CREATED)
+
+        return Response({
+            "success": False,
+            "message": "Please correct the errors below.",
+            "errors": serializer.errors
+        }, status=status.HTTP_400_BAD_REQUEST)
+
+
+
 class RegisterView(APIView):
     """
     Register a new student account.
